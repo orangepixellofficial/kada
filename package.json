@@ -1,0 +1,12 @@
+{
+  "name": "kada-shop-manager",
+  "private": true,
+  "version": "1.6.0",
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/setup-local.mjs",
+    "start": "node standalone/server.mjs",
+    "test": "node --test tests/*.test.js",
+    "backup": "node scripts/backup.mjs"
+  }
+}
