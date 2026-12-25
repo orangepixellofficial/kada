@@ -1,0 +1,3 @@
+const form=document.querySelector('#login'),message=document.querySelector('#loginMessage');
+try{const r=await fetch('/api/auth/session');if(r.ok)location.replace('/workspace')}catch{}
+form.addEventListener('submit',async e=>{e.preventDefault();const button=form.querySelector('button');button.disabled=true;button.textContent='Signing in…';message.textContent='';try{let r=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});let d=await r.json();if(!r.ok)throw Error(d.error||'Sign in failed');location.replace('/workspace')}catch(e){message.textContent=e.message;button.disabled=false;button.textContent='Sign in'}});
